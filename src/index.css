@@ -1,1 +1,32 @@
-@import "tailwindcss"
+@import "tailwindcss";
+
+@font-face {
+    font-family: inter;
+    src: url('/fonts/inter.ttf');
+}
+
+@font-face {
+    font-family: jetbrains;
+    src: url('/fonts/inter.ttf');
+}
+
+@font-face {
+    font-family: plus;
+    src: url('/fonts/inter.ttf');
+}
+
+@theme{
+    --color-primary: #0284C7;
+    --color-secondaty: #0F766E;
+    --color-tertiary: #4F46E5;
+    --color-online: #22C55E;
+    --color-bg: #0B0F17;
+    --color-bg-primary: #131B29;
+    --color-bg-border: #233044;
+    --color-btn: #38BDF8;
+    --color-btn-hover: #38BDF8;
+    --color-gray: #94A3B8;
+    --font-inter: inter;
+    --font-inter: jetbrains;
+    --font-inter: plus
+}

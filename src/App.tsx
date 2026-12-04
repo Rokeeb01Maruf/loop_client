@@ -1,13 +1,12 @@
-import { toast } from "sonner"
-function App() {
-  return (
+export default function App(){
+  return(
     <>
-      <p className="text-2xl font-bold">Hey</p>
-      <button className="bg-blue-500 hover:bg-blue-900 rounded-lg" onClick={() => toast.error('This is a toast')}>
-        Show Toast
-      </button>
+      <div className="bg-bg h-screen px-42 py-4">
+        <header className="text-gray flex justify-between px-3 py-1 rounded-2xl items-center bg-bg-border border border-bg-border">
+          <img src="./icons/loopy.svg" alt="" />
+          <p className="text-sm font-inter">WebSocket Chat</p>
+        </header>
+      </div>
     </>
   )
 }
-
-export default App
