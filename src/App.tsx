@@ -1,12 +1,18 @@
+import Auth  from "./pages/Auth"
+import Home  from "./pages/Home"
+import ProtectedRoutes  from "./pages/ProtectedRoutes"
+import { Route, Routes } from "react-router-dom"
 export default function App(){
   return(
     <>
-      <div className="bg-bg h-screen px-42 py-4">
-        <header className="text-gray flex justify-between px-3 py-1 rounded-2xl items-center bg-bg-border border border-bg-border">
-          <img src="./icons/loopy.svg" alt="" />
-          <p className="text-sm font-inter">WebSocket Chat</p>
-        </header>
-      </div>
+      <main className="bg-bg h-screen">
+        <Routes>
+          <Route element={<ProtectedRoutes/>}>
+            <Route path="" element={<Home/>}/>
+          </Route>
+          <Route path="/auth" element={<Auth/>}/>
+        </Routes>
+      </main>
     </>
   )
 }

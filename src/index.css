@@ -17,7 +17,8 @@
 
 @theme{
     --color-primary: #0284C7;
-    --color-secondaty: #0F766E;
+    --color-secondary: #0F766E;
+    --color-p-white: #F1F5F9;
     --color-tertiary: #4F46E5;
     --color-online: #22C55E;
     --color-bg: #0B0F17;
@@ -26,7 +27,10 @@
     --color-btn: #38BDF8;
     --color-btn-hover: #38BDF8;
     --color-gray: #94A3B8;
+    --color-input: #162032;
+    --color-holder: #64748B;
+    --color-btn-text: #082F49;
     --font-inter: inter;
-    --font-inter: jetbrains;
-    --font-inter: plus
+    --font-jetbrains: jetbrains;
+    --font-plus: plus
 }
