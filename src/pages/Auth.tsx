@@ -30,18 +30,18 @@ export default function Auth() {
             return
         }
         const api = import.meta.env.VITE_API
-        
+        console.log(data)
         fetch(`${api}/auth/signup`,{
             method : "POST",
             headers : {
-                contentType : "application/json"
+                "Content-Type" : "application/json"
             },
             body : JSON.stringify(data)
         })
         .then(res => res.json())
         .then(data => console.log(data))
         .catch(err => {
-            console.log(err)
+            console.error(err)
             toast.error("connection error")
         })
     }
