@@ -1,7 +1,14 @@
+import type React from "react";
+
 export default function Home() {
+  
+        const handleInput =(e :React.ChangeEvent<HTMLTextAreaElement>)=>{
+            e.target.style.height = "auto";
+            e.target.style.height = e.target.scrollHeight + "px"
+        }
     return (
         <main className="flex items-center divide-x divide-bg-border">
-            <aside className="flex-1/4 flex flex-col justify-between h-screen bg-bg-primary">
+            <aside className="w-[25%] flex flex-col justify-between h-screen bg-bg-primary">
                 <header className="font-inter">
                     <header className="flex justify-between h-fit items-center border-b px-5 py-4 border-bg-border">
                         <img src="/icons/loopy.svg" alt="" />
@@ -50,8 +57,8 @@ export default function Home() {
                     </section>
                 </footer>
             </aside>
-            <aside className="flex-3/4 flex flex-col h-screen text-gray font-inter text-[0.7rem]">
-                <header className="bg-bg-primary w-full right-0 fixed top-0 flex justify-between items-center border-b border-bg-border px-5 py-2">
+            <aside className="w-[75%] flex flex-col h-screen text-gray font-inter text-[0.7rem]">
+                <header className="bg-bg-primary w-[75%] right-0 fixed top-0 flex justify-between items-center border-b border-bg-border px-5 py-2">
                     <section>
                         <h4 className="text-white font-semibold font-plus text-lg">Chatroom</h4>
                         <p>Real-time WebSocket stream · Text messages only</p>
@@ -68,8 +75,12 @@ export default function Home() {
                     </section>
                 </header>
                 <main></main>
-                <footer className="fixed bottom-0 bg-bg-primary">
-
+                <footer className="fixed w-[75%] px-5 font-inter text-gray text-[.7rem] bottom-0 bg-bg-primary border-t border-bg-border py-2">
+                    <div className="flex gap-x-1 items-center">
+                        <textarea rows={1} onChange={handleInput} className="p-2 overflow-hidden resize-none px-4 outline-0 w-full rounded-lg bg-bg-border border border-input" placeholder="Write a text message..."/>
+                        <button className="flex text-btn-text bg-btn p-2 rounded-lg font-semibold px-3"><img src="/icons/send.svg" alt="" />Send</button>
+                    </div>
+                    <p className="font-jetbrains">Real-time WebSocket stream · Text messages only</p>
                 </footer>
             </aside>
             {/* <aside className="flex-1/4"></aside> */}
