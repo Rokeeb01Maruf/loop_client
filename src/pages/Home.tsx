@@ -1,4 +1,5 @@
 import type React from "react";
+import Loading from "./Loading"
 
 export default function Home() {
 
