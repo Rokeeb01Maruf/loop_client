@@ -1,8 +1,10 @@
 import { createContext, useContext } from "react"
 
 interface AuthContextType {
+    loading: boolean | null
     accessToken: string | null
     setAccessToken: React.Dispatch<React.SetStateAction<string | null>>
+    setLoading: React.Dispatch<React.SetStateAction<boolean>>
 }
 
 const AuthContext = createContext<AuthContextType | null>(null)
