@@ -26,6 +26,14 @@ export default function AuthProvider({ children } : { children : React.ReactNode
         refereshAccessToken().finally(()=>setLoading(false))
     },[])
 
+    useEffect(()=>{
+        if(!accessToken) return
+        const timer = setTimeout(()=>{
+            refereshAccessToken()
+        }, 14*60*1000)
+        return () => clearTimeout(timer)
+    },[accessToken])
+
     return (
         <AuthContext.Provider value={{ accessToken, setAccessToken, loading, setLoading }}>
             {children}
