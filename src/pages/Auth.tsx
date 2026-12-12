@@ -1,10 +1,14 @@
 import { useState } from "react"
 import { toast } from "sonner"
+import { useAuth } from "../context/AuthContext"
+import { useNavigate } from "react-router-dom"
+
 export default function Auth() {
     const [signup, setSignup] = useState(false)
     const [overlay, setOverlay] = useState(false)
     const [submit, setSubmit] = useState(false)
-    let accessToken;
+    const navigate = useNavigate()
+    const { setAccessToken } = useAuth()
 
     const handleSignin = async(e: React.SubmitEvent<HTMLFormElement>) => {
         e.preventDefault()
@@ -30,6 +34,7 @@ export default function Auth() {
             headers: {
                 "Content-Type": "application/json"
             },
+            credentials : "include",
             body: JSON.stringify(data)
         })
             .then(res => res.json())
@@ -43,8 +48,9 @@ export default function Auth() {
                         toast.error("something went wrong, please try again")
                     }
                 } else {
-                    accessToken = data.data.tokens.access
-                    console.log(accessToken)
+                    const accessToken = data.data.tokens.access
+                    setAccessToken(accessToken)
+                    navigate("/", { replace: true })
                 }
             })
             .catch(err => {
@@ -85,6 +91,7 @@ export default function Auth() {
             headers: {
                 "Content-Type": "application/json"
             },
+            credentials : "include",
             body: JSON.stringify(data)
         })
             .then(res => res.json())
@@ -101,8 +108,9 @@ export default function Auth() {
                         toast.error("something went wrong, please try again")
                     }
                 } else {
-                    accessToken = data.data.tokens.access
-                    console.log(accessToken)
+                    const accessToken = data.data.tokens.access
+                    setAccessToken(accessToken)
+                    navigate("/", { replace: true })
                 }
             })
             .catch(err => {

@@ -5,9 +5,12 @@ export default function AuthProvider({ children } : { children : React.ReactNode
     const [accessToken, setAccessToken] = useState<string | null>(null)
     const [loading, setLoading] = useState<boolean>(true)
 
+    let refreshPromise :Promise<void> | null = null
+
     const refereshAccessToken = () => {
+        if(refreshPromise) return refreshPromise
         const api = import.meta.env.VITE_API
-        return fetch(`${api}/auth/refresh`,{
+        refreshPromise = fetch(`${api}/auth/refresh`,{
             method : "POST",
             credentials : "include"
         })
@@ -19,11 +22,13 @@ export default function AuthProvider({ children } : { children : React.ReactNode
             setAccessToken(data.data.tokens.access)
         }).catch(()=>{
             setAccessToken(null)
-        })
+        }).finally(()=>refreshPromise = null)
     }
 
     useEffect(()=>{
-        refereshAccessToken().finally(()=>setLoading(false))
+        refereshAccessToken()?.finally(()=>{
+            setLoading(false)
+        })
     },[])
 
     useEffect(()=>{
