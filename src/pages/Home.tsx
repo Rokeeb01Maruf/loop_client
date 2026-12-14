@@ -1,12 +1,32 @@
 import type React from "react";
-import Loading from "./Loading"
-
+import { useEffect } from "react"
+import { connectWebSocket } from "../../utils/websocket"
 export default function Home() {
 
     const handleInput = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
         e.target.style.height = "auto";
         e.target.style.height = e.target.scrollHeight + "px"
     }
+
+    useEffect(()=>{
+        const socket = connectWebSocket()
+
+        socket.onopen =()=>{
+            console.log("Web socket conected")
+        }
+
+        socket.onclose =()=>{
+            console.log("Websocket disconnected")
+        }
+
+        socket.onerror =(error)=>{
+            console.log("web sokcet error", error)
+        }
+
+        return ()=>{
+            socket.close()
+        }
+    },[])
     return (
         <main className="flex items-center divide-x divide-bg-border">
             <aside className="w-[25%] flex flex-col justify-between h-screen bg-bg-primary">
