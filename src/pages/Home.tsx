@@ -10,9 +10,8 @@ export default function Home() {
     }
 
     const { accessToken } = useAuth()
+    const socket = connectWebSocket()
     useEffect(()=>{
-        const socket = connectWebSocket()
-
         socket.onopen =()=>{
             socket.send(JSON.stringify({
                 type : "Auth",
@@ -20,8 +19,9 @@ export default function Home() {
             }))
         }
 
-        socket.onclose =()=>{
-            console.log("Websocket disconnected")
+        socket.onclose =(event)=>{
+            console.log("Close reason:", event.reason);
+            console.log("Close code:", event.code);
         }
 
         socket.onerror =(error)=>{
@@ -32,6 +32,16 @@ export default function Home() {
             socket.close()
         }
     },[])
+
+    useEffect(()=>{
+        if(!accessToken || !socket) return;
+        socket.onopen =()=>{
+            socket.send(JSON.stringify({
+                type : "Auth",
+                token : accessToken
+            }))
+        }
+    },[accessToken])
     return (
         <main className="flex items-center divide-x divide-bg-border">
             <aside className="w-[25%] flex flex-col justify-between h-screen bg-bg-primary">
