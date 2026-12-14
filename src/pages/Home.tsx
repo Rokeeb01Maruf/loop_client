@@ -1,6 +1,7 @@
 import type React from "react";
 import { useEffect } from "react"
 import { connectWebSocket } from "../../utils/websocket"
+import { useAuth } from "../context/AuthContext"
 export default function Home() {
 
     const handleInput = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
@@ -8,11 +9,15 @@ export default function Home() {
         e.target.style.height = e.target.scrollHeight + "px"
     }
 
+    const { accessToken } = useAuth()
     useEffect(()=>{
         const socket = connectWebSocket()
 
         socket.onopen =()=>{
-            console.log("Web socket conected")
+            socket.send(JSON.stringify({
+                type : "Auth",
+                token : accessToken
+            }))
         }
 
         socket.onclose =()=>{

@@ -1,1 +1,1 @@
-export const connectWebSocket =()=>{ return new WebSocket('ws://localhost:3000') }
+export const connectWebSocket =()=>{ return new WebSocket(import.meta.env.VITE_WS) }

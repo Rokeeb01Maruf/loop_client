@@ -5,7 +5,6 @@ import Loading from "./Loading"
 export default function ProtectedRoutes(){
 
     const { accessToken, loading } = useAuth()
-    console.log({ accessToken, loading })
 
     if (loading) {
         return <Loading />
