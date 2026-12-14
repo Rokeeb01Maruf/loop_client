@@ -1,22 +1,48 @@
 import type React from "react";
-import { useEffect } from "react"
+import { useEffect, useRef, useState } from "react"
 import { connectWebSocket } from "../../utils/websocket"
 import { useAuth } from "../context/AuthContext"
+import { useNavigate } from "react-router-dom"
+
+interface user{
+    id : string,
+    username : string,
+    email : string
+}
+
 export default function Home() {
+    const [user, setUser] = useState<user | null>(null)
+    const navigate = useNavigate()
 
     const handleInput = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
         e.target.style.height = "auto";
         e.target.style.height = e.target.scrollHeight + "px"
     }
 
-    const { accessToken } = useAuth()
-    const socket = connectWebSocket()
+    const { accessToken, setAccessToken } = useAuth()
+    const socketRef = useRef<WebSocket | null>(null);
+    
     useEffect(()=>{
+        const socket = connectWebSocket();
+        socketRef.current = socket;
+
         socket.onopen =()=>{
             socket.send(JSON.stringify({
                 type : "Auth",
                 token : accessToken
             }))
+
+            socket.onmessage =(message)=>{
+                const data = JSON.parse(message.data)
+                if(data && data.type === "Auth"){
+                    if(data.success === false || !data.user){
+                        setAccessToken(null)
+                        navigate("/auth", {replace : true})
+                    }else{
+                        setUser(data.user)
+                    }
+                }
+            }
         }
 
         socket.onclose =(event)=>{
@@ -29,17 +55,30 @@ export default function Home() {
         }
 
         return ()=>{
-            socket.close()
+            socketRef.current?.close()
         }
     },[])
 
     useEffect(()=>{
-        if(!accessToken || !socket) return;
+        if(!accessToken || !socketRef.current) return;
+        const socket = socketRef.current
         socket.onopen =()=>{
             socket.send(JSON.stringify({
                 type : "Auth",
                 token : accessToken
             }))
+
+            socket.onmessage =(message)=>{
+                const data = JSON.parse(message.data)
+                if(data && data.type === "Auth"){
+                    if(data.success === false || !data.user){
+                        setAccessToken(null)
+                        navigate("/auth", {replace : true})
+                    }else{
+                        setUser(data.user)
+                    }
+                }
+            }
         }
     },[accessToken])
     return (
@@ -80,12 +119,13 @@ export default function Home() {
                 </header>
                 <footer className="text-[.7rem] cursor-pointer p-2 border-t border-bg-border flex items-center justify-between">
                     <section className="flex gap-x-2 items-center">
-                        <div className="w-10 h-10 border border-bg-border rounded-full relative">
+                        <div className="w-10 text-gray flex justify-center items-center font-semibold text-base h-10 border border-bg-border rounded-full relative">
+                            {user?.username[0].toLocaleLowerCase()}
                             <div className="absolute bg-online rounded-full w-2 h-2 right-0 bottom-1"></div>
                         </div>
                         <div>
-                            <p className="text-white font-semibold">JohnDoe</p>
-                            <p className="text-gray font-thin">johndoe@example.com</p>
+                            <p className="text-white font-semibold">{user?.username.toLowerCase()}</p>
+                            <p className="text-gray font-thin">{user?.email.toLowerCase()}</p>
                         </div>
                     </section>
                     <section className="rounded-full w-8 h-8 border border-bg-border flex justify-center items-center">
