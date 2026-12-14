@@ -1,0 +1,1 @@
+export const connectWebSocket =()=>{ return new WebSocket('ws://localhost:3000') }
